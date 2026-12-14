@@ -677,7 +677,6 @@ function displayRow(e) {
         else if(satuanUkuran.innerHTML == 'Set') {
           pcs.innerHTML = 'Set';
           satuanUkuran.innerHTML = 'Dus';
-          teksSatUkRow.value = 'Dus';
           teksSatRow.value = 'Set';
         }
         else {
