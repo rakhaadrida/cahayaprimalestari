@@ -381,6 +381,14 @@ Route::middleware(['auth', 'admin', 'roles'])->group(function() {
         Route::post('prime/show', 'ProgramPrimeController@show')->name('prime-show');
         Route::post('prime/excel', 'ProgramPrimeController@excel')->name('prime-excel');
         Route::post('prime/excel-filter', 'ProgramPrimeController@excelFilter')->name('prime-excel-filter');
+
+        Route::get('tax', 'TaxController@index')->name('tax');
+        Route::get('tax/{id}', 'TaxController@edit')->name('tax-edit');
+        Route::put('tax/update/{id}', 'TaxController@update')->name('tax-update');
+
+        Route::get('print-tax', 'TaxController@indexPrint')->name('tax-index-print');
+        Route::post('print-tax/print', 'TaxController@print')->name('tax-print');
+        Route::get('print-tax/{awal}/{akhir}', 'TaxController@printAll')->name('tax-print-all');
     });
 
     Route::group(['roles' => ['ADMIN', 'AR']], function() {
