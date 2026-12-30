@@ -234,6 +234,19 @@
           </div>
         </div>
       </li>
+
+      <li class="nav-item sidebar-menu-icon">
+          <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePajak" aria-expanded="true" aria-controls="collapsePajak">
+              <i class="fas fa-fw fa-calculator"></i>
+              <span>Pajak</span>
+          </a>
+          <div id="collapsePajak" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+              <div class="py-2 collapse-inner rounded">
+                  <a class="collapse-item" href="{{ route('tax') }}">Ubah Faktur</a>
+                  <a class="collapse-item" href="{{ route('tax-index-print') }}">Cetak Faktur</a>
+              </div>
+          </div>
+      </li>
     @endif
 
     <!-- Divider -->

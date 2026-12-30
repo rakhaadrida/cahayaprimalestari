@@ -313,6 +313,17 @@ Route::middleware(['auth', 'admin', 'roles'])->group(function() {
         // Rekap Qty Penjualan
         Route::get('qty-sales', 'RekapSalesPrimeController@index')->name('qty-sales');
         Route::post('qty-sales/show', 'RekapSalesPrimeController@show')->name('qs-show');
+
+        Route::get('tax', 'TaxController@index')->name('tax');
+        Route::get('tax/{id}', 'TaxController@edit')->name('tax-edit');
+        Route::put('tax/update/{id}', 'TaxController@update')->name('tax-update');
+        
+        Route::get('excel-tax/{startDate}/{endDate}', 'TaxController@excel')->name('tax-excel');
+        Route::post('import-tax', 'TaxController@import')->name('tax-import');
+
+        Route::get('print-tax', 'TaxController@indexPrint')->name('tax-index-print');
+        Route::post('print-tax/print', 'TaxController@print')->name('tax-print');
+        Route::get('print-tax/{awal}/{akhir}', 'TaxController@printAll')->name('tax-print-all');
     });
 
     Route::group(['roles'=>['ADMIN', 'SUPER', 'KENARI']], function() {
