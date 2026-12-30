@@ -166,7 +166,7 @@
         $(function() {
             var numbers = [];
             @foreach($items as $i)
-                numbers.push('{{ $i->id }}');
+                numbers.push('{{ $i->tax_number }}');
             @endforeach
                 
             function split(val) {

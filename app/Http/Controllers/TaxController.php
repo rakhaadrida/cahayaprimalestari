@@ -114,7 +114,7 @@ class TaxController extends Controller
             ->select('so.id as id', 'so.*', 'customer.nama as customer_name')
             ->whereBetween('tgl_so', [$startDate, $endDate])
             ->whereNotNull('tax_number')
-            ->orderBy('so.id')
+            ->orderBy('so.tax_number')
             ->get();
 
         $data = [
@@ -142,9 +142,9 @@ class TaxController extends Controller
             ->leftJoin('customer', 'customer.id', 'so.id_customer')
             ->leftJoin('users', 'users.id', 'so.id_user')
             ->select('so.id as id', 'so.*', 'customer.nama as customer_name', 'customer.alamat as customer_address', 'users.name as user_name')
-            ->whereBetween('so.id', [$awal, $akhir])
+            ->whereBetween('so.tax_number', [$awal, $akhir])
             ->whereNotNull('tax_number')
-            ->orderBy('so.id')
+            ->orderBy('so.tax_number')
             ->get();
 
         foreach($items as $i) {
@@ -177,7 +177,7 @@ class TaxController extends Controller
         }
 
         $items = $items->sortBy(function ($product, $key) {
-                    return $product['tgl_so'].$product['id'];
+                    return $product['tax_number'].$product['id'];
                 });
         $items = $items->values();
 
