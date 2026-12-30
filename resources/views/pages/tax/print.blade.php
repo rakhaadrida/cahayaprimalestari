@@ -691,10 +691,6 @@
         </div>
 
         @php $i++; $urut++; $kur++; @endphp
-        <div class="float-right waktu-cetak-so">
-          <span class="waktu-cetak">Waktu Cetak : {{ $today }} {{ $waktu }}</span>
-          <span class="cetak-ke">Cetak ke: {{ $cetak }}</span>
-        </div>
       </div>
     @endforeach
 
