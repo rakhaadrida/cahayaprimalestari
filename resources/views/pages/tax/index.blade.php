@@ -20,6 +20,18 @@
         </div>
     @endif
 
+    @if (session('error'))
+        <div class="alert alert-danger mt-2">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if (session('success'))
+        <div class="alert alert-success mt-2">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <div class="row">
         <div class="card-body">
             <div class="table-responsive">
@@ -47,6 +59,11 @@
                                     </div>
                                     <div class="col-1 mt-1" style="margin-left: -10px">
                                         <button type="submit" formaction="{{ route('tax') }}" formmethod="GET" id="btn-cari" class="btn btn-primary btn-sm btn-block text-bold">Cari</button>
+                                    </div>
+                                    <div class="col-2 mt-1" style="margin-left: -10px">
+                                        <button type="button" class="btn btn-sm btn-success text-bold" data-toggle="modal" data-target="#importFakturModal">
+                                            Import Data Faktur
+                                        </button>
                                     </div>
                                 </div> 
                             </div>
@@ -86,6 +103,42 @@
                                 </tbody>
                             </table>
                         </form>
+
+                        <div class="modal fade" id="importFakturModal" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true" class="h2 text-bold">&times;</span>
+                                        </button>
+                                        <h4 class="modal-title">Import Faktur Pajak</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>Silakan download data faktur terlebih dahulu agar format excel sesuai sistem.</p>
+                                        <a href="{{ route('tax-excel', ['startDate' => $startDate, 'endDate' => $endDate]) }}" class="btn btn-success btn-sm mb-1">Download Data Faktur</a>
+                                        <hr>
+                                        <form action="{{ route('tax-import') }}" method="POST" enctype="multipart/form-data">
+                                            @csrf
+                                            <div class="form-group">
+                                                <label>Upload File Excel</label>
+                                                <div class="custom-file">
+                                                    <input type="file" name="file" class="custom-file-input mb-1" accept=".xls,.xlsx" required>
+                                                    <label class="custom-file-label" for="excelFile">
+                                                        Pilih file
+                                                    </label>
+                                                    <ul class="small text-muted">
+                                                    <li>Format: .xlsx</li>
+                                                    <li>Maksimal 5MB</li>
+                                                    <li>Jangan ubah nama kolom template</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <button type="submit" id="btnImport" class="btn btn-sm btn-primary mb-2">Import Harga</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -119,6 +172,15 @@
 
         $('#dataTable').dataTable({
             "pageLength": 50
+        });
+
+        $('.custom-file-input').on('change', function () {
+            let fileName = $(this).val().split('\\').pop();
+            $(this).next('.custom-file-label').addClass("selected").html(fileName);
+        });
+
+        $('form').submit(function() {
+            $('#btnImport').prop('disabled', true).text('Processing...');
         });
 
         const id = document.getElementById('id');

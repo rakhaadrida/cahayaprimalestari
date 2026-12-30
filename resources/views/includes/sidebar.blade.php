@@ -317,7 +317,6 @@
                 <div class="py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{ route('tax') }}">Ubah Faktur</a>
                     <a class="collapse-item" href="{{ route('tax-index-print') }}">Cetak Faktur</a>
-                    <a class="collapse-item" href="{{ route('prime') }}">Import Faktur</a>
                 </div>
             </div>
         </li>

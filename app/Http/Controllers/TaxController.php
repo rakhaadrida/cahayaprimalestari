@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\FakturPajakExport;
+use App\Imports\FakturPajakImport;
 use App\Models\DetilSO;
 use App\Models\Gudang;
 use App\Models\SalesOrder;
@@ -10,6 +12,7 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 use Carbon\Carbon;
 
 class TaxController extends Controller
@@ -191,5 +194,42 @@ class TaxController extends Controller
         ];
 
         return view('pages.tax.print', $data);
+    }
+
+    public function excel(Request $request) {
+        $tanggal = Carbon::now()->toDateString();
+        $tglFile = Carbon::parse($tanggal)->format('d-M');
+
+        $id = $request->number;
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        if($startDate == NULL) {
+            $startDate = Carbon::today()->subDays(14)->startOfDay();
+        } else {
+            $startDate = Carbon::parse($startDate)->format('Y-m-d');
+        }
+
+        if($endDate == NULL) {
+            $endDate   = Carbon::today()->endOfDay();
+        } else {
+            $endDate = Carbon::parse($endDate)->format('Y-m-d');
+        }
+
+        return Excel::download(new FakturPajakExport($id, $startDate, $endDate), 'Template-Import-Faktur-Pajak.xlsx');
+    }
+
+    public function import(Request $request) {
+        try {
+            $request->validate([
+                'file' => 'required|mimes:xls,xlsx'
+            ]);
+
+            Excel::import(new FakturPajakImport, $request->file('file'));
+
+            return back()->with('success', 'Import berhasil');
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
     }
 }
