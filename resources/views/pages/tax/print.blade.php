@@ -614,9 +614,9 @@
                   <div class="info_bayar">
                     <span>Pembayaran Giro / Transfer</span>
                     <br>
-                    <span>Rekening Bank BCA</span>
+                    <span>Rekening Bank BCA:</span>
                     <br>
-                    <span>a/n Indah Ramadhon 5790416491</span>
+                    <span>Cahaya Pesona Lestari 5790880066</span>
                   </div>
                 </td>
                 <td style="width: 90px">
